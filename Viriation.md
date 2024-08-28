@@ -1,4 +1,3 @@
-# Viriation
 This project leverages state-of-the-art BERT models to monitor the latest scientific publications for discussions on new variants of the virus under study. It identifies, flags, and summarizes mutations and their effects, consolidating the information into a comprehensive summary file.
 
 
