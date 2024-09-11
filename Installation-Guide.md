@@ -1,0 +1,58 @@
+Running Viriation requires installing various dependencies, both for Viriation itself and for the submodules it utilizes. As a result, multiple environments need to be set up.
+
+## Prerequisites
+Before you start, ensure you have the following installed on your machine:
+- [Python 3.11.5](https://www.python.org/downloads/)
+- [Conda](https://docs.conda.io/projects/conda/en/latest/user-guide/install/index.html) (Anaconda or Miniconda)
+- [Git](https://git-scm.com/downloads)
+- [pip](https://pip.pypa.io/en/stable/installation/)
+  
+Optional:
+- [Virtual Environment](https://docs.python.org/3/library/venv.html) for isolating dependencies
+
+## Step 1: Clone the repository
+Open your terminal and run the following command to clone the project repository:
+```bash
+git clone https://github.com/davidhy8/viriation.git
+cd viriation
+```
+
+## Step 2: Set up environments
+Create Conda environment for submodule dependencies and python virtual environment for viriation:
+
+### BERN2 environment
+```
+# Install torch with conda (please check your CUDA version)
+conda create -n bern2 python=3.7
+conda activate bern2
+conda install pytorch==1.9.0 cudatoolkit=10.2 -c pytorch
+conda install faiss-gpu libfaiss-avx2 -c conda-forge
+
+# Check if cuda is available
+python -c "import torch;print(torch.cuda.is_available())"
+
+# Install BERN2
+cd submodules/BERN2
+pip install -r requirements.txt
+```
+### Auto-Corpus environment
+```
+conda create -n autocorpus python=3.8.19
+cd submodules/autocorpus
+pip install .
+```
+You might get an error here ModuleNotFoundError: No module named 'skbuild' if you do then run
+```
+$ pip install --upgrade pip
+```
+
+## Viriation environment
+```
+# Goto base directory
+cd ../../
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+
