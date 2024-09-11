@@ -7,3 +7,37 @@ As the viral landscape evolves, keeping up-to-date with the latest mutations and
 - **Automated Literature Monitoring**: Scans and analyzes the latest publications and preprints for relevant content. 
 - **Mutation Identification**: Flags papers discussing new viral mutations. 
 - **Comprehensive Database**: Updates a summary file with all identified variants and their details.
+
+## Model Training
+In the Viriation project, our model training process was conducted in two key steps to ensure accurate classification of scientific literature discussing viral mutations. A significant challenge we encountered was the token size limitation of BERT architectures, which restricts the model’s ability to process full-text documents. To address this, we segmented the papers into smaller chunks and performed classification on each chunk before combining the results for an overall prediction.
+
+1. **Fine-Tuning PubMedBERT for Binary Classification:**
+We fine-tune the PubMedBERT model to perform binary classification on 512-token chunks that specifically focus on viral mutations within scientific papers. This process uses a dataset called Pokay, which was previously managed and regularly updated by our lab. PubMedBERT, pre-trained on biomedical literature, is particularly well-suited for this task, allowing us to enhance its performance for mutation-specific detection. Each chunk is independently classified, which helps overcome the limitations posed by BERT's token constraint while maintaining a high level of accuracy in identifying relevant content.
+
+2. **Training a Gradient Boosting Model for Paper-Level Classification:**
+After chunk-level classification, we use a gradient boosting model with LightGBM to aggregate the results and provide an overall classification of each paper. This model is trained on manually labeled data, where each paper is annotated based on its discussion of viral mutations. By combining predictions from all the chunks, the model delivers a comprehensive assessment, ensuring that even scattered mentions of mutations are captured in the final classification. This two-step process enables us to classify scientific literature more effectively despite the inherent token size constraints of BERT-based models.
+
+## Literature Mining
+We conduct a systematic scraping of papers from PubMed, BioRxiv, and MedRxiv using specified key terms. For SARS-CoV-2, we align our search terms with those used by LitCovid to ensure consistency. This page provides an overview of our scraping process and its implementation.
+
+**PubMed Scraping**: PubMed papers are retrieved through a command-line process using the `esearch` tool. This tool incorporates additional logic to batch search results, allowing us to automatically retrieve an arbitrary number of papers without hitting API limits. The output is an XML file that undergoes further processing to extract relevant information.
+
+**BioRxiv & MedRxiv Scraping**: For BioRxiv and MedRxiv, we utilize the `paperscraper` package. This package first downloads comprehensive paper dumps from each repository. It then manually filters these dumps to identify papers relevant to our key terms. The output is a JSONL file, which is subsequently processed to extract and organize the data.
+
+**Customization and Outputs**: Our program allows users to specify custom start and end dates, tailoring the scraping process to their specific needs. The program generates two output files:
+1. A dictionary containing the BioC JSON for all scraped papers.
+2. A CSV file with metadata for each paper, including the author, publication date, and title.
+
+## Flagging Relevant Literature
+**Goal**:
+
+The primary goal of this system is to streamline the process of identifying papers that introduce new viral mutations. By focusing on papers with mutation-specific content, we can stay current with the evolving landscape of viral genomes, ensuring that our analyses and research reflect the most up-to-date information.
+
+The flagging system in our Viriation project is designed to identify scientific papers that introduce new viral mutations. This allows us to stay on top of rapid changes in the virus genome and ensures that the latest mutation data is captured and processed.
+
+**Process Overview:**
+1. Chunking the Full-Text Paper: Each full-text scientific paper is divided into smaller segments, or chunks, of 512 tokens. To preserve context, there is a 1-sentence overlap between consecutive chunks. This segmentation is necessary because BERT-based models like PubMedBERT have a token limit and cannot process an entire paper in one go.
+
+2. Classifying Each Chunk Using Fine-Tuned PubMedBERT: After chunking the paper, each individual chunk is classified using a fine-tuned version of PubMedBERT. The model is specifically trained to identify whether a given chunk discusses new viral mutations. PubMedBERT's biomedical specialization helps in capturing even subtle mentions of mutations within the text.
+
+3. Combining Classifications for Overall Paper Prediction: Once all chunks have been classified, the results are combined to provide an overall prediction for the paper. A LightGBM model, trained using gradient boosting, aggregates the chunk-level predictions to determine whether the paper as a whole is relevant (i.e., whether it introduces new mutations).
