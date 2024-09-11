@@ -5,7 +5,7 @@ As the viral landscape evolves, keeping up-to-date with the latest mutations and
 
 Features:
 - **Automated Literature Monitoring**: Scans and analyzes the latest publications and preprints for relevant content. 
-- **Mutation Identification & Annotation**: Extracts discussion of new viral mutations and provides an interface for users to label its effect and location. 
+- **Mutation Identification and Annotation**: Extracts discussion of new viral mutations and provides an interface for users to label its effect and location. 
 - **Comprehensive Database**: Updates a summary file with all identified variants and their details.
 
 ## Model Training
