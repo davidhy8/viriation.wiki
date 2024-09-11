@@ -5,7 +5,7 @@ As the viral landscape evolves, keeping up-to-date with the latest mutations and
 
 Features:
 - **Automated Literature Monitoring**: Scans and analyzes the latest publications and preprints for relevant content. 
-- **Mutation Identification**: Flags papers discussing new viral mutations. 
+- **Mutation Identification & Annotation**: Extracts discussion of new viral mutations and provides an interface for users to label its effect and location. 
 - **Comprehensive Database**: Updates a summary file with all identified variants and their details.
 
 ## Model Training
@@ -22,7 +22,7 @@ We conduct a systematic scraping of papers from PubMed, BioRxiv, and MedRxiv usi
 
 **PubMed Scraping**: PubMed papers are retrieved through a command-line process using the `esearch` tool. This tool incorporates additional logic to batch search results, allowing us to automatically retrieve an arbitrary number of papers without hitting API limits. The output is an XML file that undergoes further processing to extract relevant information.
 
-**BioRxiv & MedRxiv Scraping**: For BioRxiv and MedRxiv, we utilize the `paperscraper` package. This package first downloads comprehensive paper dumps from each repository. It then manually filters these dumps to identify papers relevant to our key terms. The output is a JSONL file, which is subsequently processed to extract and organize the data.
+**BioRxiv & MedRxiv Scraping**: For BioRxiv and MedRxiv, we utilize the `paperscraper` package. This package first downloads comprehensive paper dumps from each repository. It then manually filters these dumps to identify papers relevant to our key terms. The output is a JSONL file, which is subsequently processed to extract and organize the data. For preprints that cannot be directly converted into BioC JSON format using the Rxiv APIs, the submodule, _AutoCorpus_, is used for conversion.
 
 **Customization and Outputs**: Our program allows users to specify custom start and end dates, tailoring the scraping process to their specific needs. The program generates two output files:
 1. A dictionary containing the BioC JSON for all scraped papers.
@@ -41,3 +41,9 @@ The flagging system in our Viriation project is designed to identify scientific 
 2. Classifying Each Chunk Using Fine-Tuned PubMedBERT: After chunking the paper, each individual chunk is classified using a fine-tuned version of PubMedBERT. The model is specifically trained to identify whether a given chunk discusses new viral mutations. PubMedBERT's biomedical specialization helps in capturing even subtle mentions of mutations within the text.
 
 3. Combining Classifications for Overall Paper Prediction: Once all chunks have been classified, the results are combined to provide an overall prediction for the paper. A LightGBM model, trained using gradient boosting, aggregates the chunk-level predictions to determine whether the paper as a whole is relevant (i.e., whether it introduces new mutations).
+
+## Identification and Annotation of Mutations
+
+The program 
+
+## Annotation Database
