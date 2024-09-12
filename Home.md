@@ -44,6 +44,7 @@ The flagging system in our Viriation project is designed to identify scientific 
 
 ## Identification and Annotation of Mutations
 
-The program 
+In the Viriation project, we extract discussions of new viral mutations using Named Entity Recognition (NER) with the BERN2 submodule. This process leverages Bio-LM, as the backbone and incorporates a two-layer Multi-Layer Perceptron (MLP) with ReLU activation as a task-specific layer. The NER functionality is applied only to the segments of text that have been pre-processed and classified as relevant using BERT. This ensures that the focus remains on the most pertinent portions of the text, maximizing both efficiency and precision. Once the model identifies and extracts mutations, a web interface is provided for users to label additional details such as the mutation’s effect (e.g., impact on transmissibility or resistance) and its genomic location.
 
 ## Annotation Database
+Once users annotate the extracted viral mutations with information regarding their effects and locations, these annotations are saved in a centralized database. This database serves as a living repository, continuously updated to ensure that researchers have access to the most recent and accurate mutation data for the virus of interest.
