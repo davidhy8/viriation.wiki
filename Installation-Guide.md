@@ -55,7 +55,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-# Step 3: Download pre-trained PubMedBERT model
+# Step 3: Download pre-trained model
 Download this [folder](https://drive.google.com/drive/folders/1qW7AAjQoAgopW4FVELnfDyCa_Y9Olv7l?usp=sharing) and put it inside `models/`
 
 # Step 4: Setup directory
