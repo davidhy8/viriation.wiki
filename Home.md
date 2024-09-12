@@ -1,6 +1,6 @@
 This project leverages state-of-the-art BERT models to monitor the latest scientific publications for discussions on new variants of the virus under study. It identifies, flags, and summarizes mutations and their effects, consolidating the information into a comprehensive summary file.
 
-## Introduction 
+# Introduction 
 As the viral landscape evolves, keeping up-to-date with the latest mutations and their implications is critical for research and public health. To date, over 600,000 papers discussing COVID-19 have been published, with an additional 100 to 400 papers released daily. This sheer volume of literature highlights the urgent need for an automated solution to efficiently identify and flag relevant studies, ensuring that researchers can stay informed about new viral mutations amidst the overwhelming influx of information. Viriation automates the surveillance of recent publications, identifying and summarizing novel variants and their potential impact on the virus. This repository currently focuses on tracking SARS-CoV-2 variants, but our ultimate goal is to create a versatile framework that can be applied to monitor and analyze variants of any viral type.
 
 Features:
@@ -8,7 +8,7 @@ Features:
 - **Mutation Identification and Annotation**: Extracts discussion of new viral mutations and provides an interface for users to label its effect and location. 
 - **Comprehensive Database**: Updates a summary file with all identified variants and their details.
 
-## Model Training
+# Model Training
 In the Viriation project, our model training process was conducted in two key steps to ensure accurate classification of scientific literature discussing viral mutations. A significant challenge we encountered was the token size limitation of BERT architectures, which restricts the model’s ability to process full-text documents. To address this, we segmented the papers into smaller chunks and performed classification on each chunk before combining the results for an overall prediction.
 
 1. **Fine-Tuning PubMedBERT for Binary Classification:**
@@ -17,7 +17,7 @@ We fine-tune the PubMedBERT model to perform binary classification on 512-token 
 2. **Training a Gradient Boosting Model for Paper-Level Classification:**
 After chunk-level classification, we use a gradient boosting model with LightGBM to aggregate the results and provide an overall classification of each paper. This model is trained on manually labeled data, where each paper is annotated based on its discussion of viral mutations. By combining predictions from all the chunks, the model delivers a comprehensive assessment, ensuring that even scattered mentions of mutations are captured in the final classification. This two-step process enables us to classify scientific literature more effectively despite the inherent token size constraints of BERT-based models.
 
-## Literature Mining
+# Literature Mining
 We conduct a systematic scraping of papers from PubMed, BioRxiv, and MedRxiv using specified key terms. For SARS-CoV-2, we align our search terms with those used by LitCovid to ensure consistency. This page provides an overview of our scraping process and its implementation.
 
 **PubMed Scraping**: PubMed papers are retrieved through a command-line process using the `esearch` tool. This tool incorporates additional logic to batch search results, allowing us to automatically retrieve an arbitrary number of papers without hitting API limits. The output is an XML file that undergoes further processing to extract relevant information.
@@ -28,7 +28,7 @@ We conduct a systematic scraping of papers from PubMed, BioRxiv, and MedRxiv usi
 1. A dictionary containing the BioC JSON for all scraped papers.
 2. A CSV file with metadata for each paper, including the author, publication date, and title.
 
-## Flagging Relevant Literature
+# Flagging Relevant Literature
 **Goal**:
 
 The primary goal of this system is to streamline the process of identifying papers that introduce new viral mutations. By focusing on papers with mutation-specific content, we can stay current with the evolving landscape of viral genomes, ensuring that our analyses and research reflect the most up-to-date information.
@@ -42,9 +42,9 @@ The flagging system in our Viriation project is designed to identify scientific 
 
 3. Combining Classifications for Overall Paper Prediction: Once all chunks have been classified, the results are combined to provide an overall prediction for the paper. A LightGBM model, trained using gradient boosting, aggregates the chunk-level predictions to determine whether the paper as a whole is relevant (i.e., whether it introduces new mutations).
 
-## Identification and Annotation of Mutations
+# Identification and Annotation of Mutations
 
 In the Viriation project, we extract discussions of new viral mutations using Named Entity Recognition (NER) with the BERN2 submodule. This process leverages Bio-LM, as the backbone and incorporates a two-layer Multi-Layer Perceptron (MLP) with ReLU activation as a task-specific layer. The NER functionality is applied only to the segments of text that have been pre-processed and classified as relevant using BERT. This ensures that the focus remains on the most pertinent portions of the text, maximizing both efficiency and precision. Once the model identifies and extracts mutations, a web interface is provided for users to label additional details such as the mutation’s effect (e.g., impact on transmissibility or resistance) and its genomic location.
 
-## Annotation Database
+# Annotation Database
 Once users annotate the extracted viral mutations with information regarding their effects and locations, these annotations are saved in a centralized database. This database serves as a living repository, continuously updated to ensure that researchers have access to the most recent and accurate mutation data for the virus of interest.
