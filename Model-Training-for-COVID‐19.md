@@ -16,7 +16,7 @@ To fine-tune the BERT model we performed two rounds of fine-tuning.
 2. After selecting PubMedBERT, we conducted a second round of fine-tuning using approximately 100 annotated text chunks, each consisting of 512 tokens. These chunks were selected to refine the model’s understanding of more granular information. Following this additional fine-tuning, the model’s recall rate improved to 95.6%, surpassing our established performance threshold.
 
 # Training LightGBM model
-We trained the LightGBM model using approximately 10,800 text chunks derived from around 600 papers. This resulted in a recall rate of 95.1%.
+We trained the LightGBM model using a DataFrame that included approximately 10,800 text chunks from around 600 papers. Each text chunk was labeled with its classification, the overall paper label, and its order within the document. The objective was to develop a model capable of predicting the relevance of entire papers based on the classification of individual text chunks. We chose this approach over simpler methods that only check for positive classifications of text chunks because sometimes a paper may mention a mutation in passing, without providing substantial information on its effects. This approach resulted in a recall rate of 95.1%, indicating the model’s effectiveness in accurately identifying relevant papers.
 
 # Final pipeline
 Both the BERT and LightGBM models achieved recall rates exceeding 95%. These models were integrated into our pipeline to effectively identify papers relevant to SARS-CoV-2.
