@@ -1,6 +1,6 @@
 An overview of training our models for recognizing papers reporting new COVID-19 mutations
 
-# Loading Training Data
+# Webscraping Training Data
 
 # Preprocessing Training Data
 
