@@ -13,7 +13,7 @@ Optional:
 # Step 1: Clone the repository
 Open your terminal and run the following command to clone the project repository:
 ```bash
-git clone https://github.com/davidhy8/viriation.git
+git clone https://github.com/davidhy8/viriation.git --recursive
 cd viriation
 ```
 
@@ -39,6 +39,7 @@ pip install -r requirements.txt
 ```
 conda create -n autocorpus python=3.8.19
 cd submodules/autocorpus
+conda activate autocorpus
 pip install .
 ```
 You might get an error here ModuleNotFoundError: No module named 'skbuild' if you do then run
