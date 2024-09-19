@@ -11,10 +11,11 @@ As a database of mutations may not be available for your virus of interest, in s
 
 The second step of training the BERT model would involve fine-tuning the model with annotated text chunks of 512 token size. This process is made easy with the notebook `notebook/dataset_labeller.ipynb` which reads in a dataframe of consisting of the columns DOI, and text (full-text document) and divides the document into text chunks so the user can label it in the command line. In the SARS-CoV-2 study, roughly 100 annotated text chunks. 
 
-## Re-train gradient boosting model
-
+## Fine-tune gradient boosting model
+This gradient boosting model was originally trained to evaluate the positional importance of each text chunk classification in the paper when making an overall prediction of the papers relevance. Since positional information within literature (e.g. abstracts, conclusions) does not generally change, it is optional whether you choose to fine-tune the gradient boosting model or not. If you decide to do so, please view `notebook/train.ipynb` and `notebook/lightGBM_train.ipynb` which outlines this process. Note that more than 10000 text chunks from 600 papers were used originally to train this model.
 
 # Refactor program for virus
 ## Literature scraping
+The web-scraping program was previously designed to capture new SARS-CoV-2 literature. In order to capture papers discussing your virus of interest, you will need to modify the search terms used in `run.sh` and `app/scripts/scrape_papers.py`. 
 
 ## Annotation options
