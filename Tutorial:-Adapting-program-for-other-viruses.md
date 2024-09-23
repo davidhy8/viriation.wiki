@@ -3,6 +3,8 @@ This tutorial will guide you through adapting the viriation program for any viru
 # Installation
 Follow steps 1, 2, 3, and 5 of the [installation guide](https://github.com/davidhy8/viriation/wiki/Installation-Guide) to setup the program. 
 
+Visit the notebook [`notebook/tutorial.ipynb`](https://github.com/davidhy8/viriation/blob/0edf19591bf629a4932d6914d280c05c634fb945/notebook/tutorial.ipynb) for complete details.
+
 # Modify models
 The current PubMedBERT model is specifically trained to identify text chunks discussing SARS-CoV-2 mutations, so it will not flag texts reporting mutations from other viruses. To adapt the BERT model for your virus of interest, we recommend following the same procedure we used to train our PubMedBERT model, as outlined in `notebook/train.ipynb`. You can find detailed instructions [here](https://github.com/davidhy8/viriation/wiki/Model-Training-for-COVID%E2%80%9019).
 
