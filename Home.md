@@ -5,7 +5,7 @@ This project combines state-of-the-art BERT models with gradient boosting to mon
 # Introduction 
 As the viral landscape evolves, keeping up-to-date with the latest mutations and their implications is critical for research and public health. To date, over 600,000 papers discussing COVID-19 have been published, with an additional 100 to 400 papers released daily. This sheer volume of literature highlights the urgent need for an automated solution to efficiently identify and flag relevant studies, ensuring that researchers can stay informed about new viral mutations amidst the overwhelming influx of information. Viriation automates the surveillance of recent publications, identifying and summarizing novel variants and their potential impact on the virus. This repository currently focuses on tracking SARS-CoV-2 variants, but our ultimate goal is to create a versatile framework that can be applied to monitor and analyze variants of any viral type.
 
-## Key Features:
+## Key Features
 - **Automated Literature Retrieval**: Continuously scans and retrieves the latest publications and preprints, ensuring up-to-date content on relevant topics.
 - **Paper Classification**: Uses an ensemble model of PubMedBERT and LightGBM to classify full-text biomedical literature based on relevance.
 - **Named Entity Recognition**: Automatically extracts critical entities such as genes, diseases, chemicals, species, mutations, cell lines, cell types, DNA, and RNA using neural network-based NER.
