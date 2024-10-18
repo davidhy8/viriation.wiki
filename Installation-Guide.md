@@ -62,6 +62,7 @@ Next, run pokay to load the current annotations we have available.
 cd submodules/pokay
 perl text2ui VOCs.tab data/literature/NC_045512/ html/ output.json
 ```
+Afterward, you will need to verify that submodules/pokay/output.json has no issues.
 
 # Step 3: Download pre-trained model
 Download this [folder](https://drive.google.com/drive/folders/1qW7AAjQoAgopW4FVELnfDyCa_Y9Olv7l?usp=sharing) and put it inside `models/`
