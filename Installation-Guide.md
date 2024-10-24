@@ -77,7 +77,7 @@ bash setup.sh
 # Step 5: Running the program
 To run the program, you need to specify the date range that you would like to study. Replace the `$start` and `$end` (format=YYYY-MM-DD)
 ```
-bash run.sh --start_date $start --end_date $end
+bash run.sh -s $start -e $end
 ```
 
 
