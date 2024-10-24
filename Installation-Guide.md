@@ -51,7 +51,7 @@ $ pip install --upgrade pip
 ```
 # Goto base directory
 cd ../../
-conda env create --name viriation --file=viriation.yml
+conda env create --name viriation --file=viriation.yaml
 conda activate viriation
 python -m venv .venv
 source .venv/bin/activate
